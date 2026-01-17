@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KA152 | Global Aviation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #0f172a; color: white; overflow-x: hidden; }
+        
+        /* FULL SAYFA ARKA PLAN (SABİT) */
+        .fixed-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.98)),
+            url('https://images.unsplash.com/photo-1506012787146-f92b2d7d6d96?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+        }
+
+        /* CAM KART TASARIMI (PREMIUM) */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            transition: all 0.4s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(59, 130, 246, 0.4);
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.06);
+            box-shadow: 0 25px 50px -12px rgba(59, 130, 246, 0.15);
+        }
+
+        /* MENÜ CAMI */
+        .nav-glass {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* ANIMASYONLAR */
+        .fade-up { animation: fadeUp 1s ease-out forwards; opacity: 0; transform: translateY(30px); }
+        .delay-100 { animation-delay: 0.2s; }
+        .delay-200 { animation-delay: 0.4s; }
+        
+        @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="antialiased selection:bg-blue-500 selection:text-white">
+
+    <div class="fixed-bg"></div>
+
+    <nav class="fixed w-full z-50 nav-glass top-0 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-24 flex justify-between items-center">
+            <div class="flex items-center gap-4 group cursor-pointer">
+                <div class="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 -rotate-45">
+                        <path d="M3.478 2.405a.75.75 0 00-.926.94l2.432 7.905H13.5a.75.75 0 010 1.5H4.984l-2.432 7.905a.75.75 0 00.926.94 60.519 60.519 0 0018.445-8.986.75.75 0 000-1.218A60.517 60.517 0 003.478 2.405z" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold tracking-tight text-white leading-none">KA152</h1>
+                    <p class="text-[10px] font-bold text-blue-400 uppercase tracking-[0.3em]">Erasmus+ Projesi</p>
+                </div>
+            </div>
+
+            <button onclick="toggleMenu()" class="group flex items-center gap-3 px-4 py-2 rounded-full border border-white/10 hover:bg-white/5 transition-all">
+                <span class="text-xs font-bold uppercase tracking-widest text-slate-300 group-hover:text-white transition-colors">Menü</span>
+                <div class="space-y-1.5">
+                    <span class="block w-6 h-0.5 bg-white group-hover:w-8 transition-all duration-300"></span>
+                    <span class="block w-4 h-0.5 bg-white ml-auto group-hover:w-8 transition-all duration-300"></span>
+                    <span class="block w-6 h-0.5 bg-white group-hover:w-8 transition-all duration-300"></span>
+                </div>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mobileMenu" class="fixed inset-0 z-[60] bg-[#0f172a] transform translate-x-full transition-transform duration-700 cubic-bezier(0.77, 0, 0.175, 1) flex flex-col justify-center items-center">
+        <button onclick="toggleMenu()" class="absolute top-8 right-8 p-4 text-slate-400 hover:text-white transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-10 h-10">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+        <nav class="flex flex-col gap-10 text-center">
+            <a href="index.html" class="text-5xl md:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white to-slate-500 hover:to-blue-500 transition-all">Ana Sayfa</a>
+            <a href="proje.html" class="text-5xl md:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white to-slate-500 hover:to-blue-500 transition-all">Proje Detayları</a>
+            <a href="ekip.html" class="text-5xl md:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white to-slate-500 hover:to-blue-500 transition-all">Ekip</a>
+        </nav>
+    </div>
+
+    <header class="relative min-h-screen flex items-center justify-center pt-20 px-6">
+        <div class="text-center max-w-5xl fade-up">
+            <div class="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-white/5 border border-white/10 backdrop-blur-md mb-10 shadow-2xl">
+                <span class="flex h-3 w-3">
+                  <span class="animate-ping absolute inline-flex h-3 w-3 rounded-full bg-blue-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-3 w-3 bg-blue-500"></span>
+                </span>
+                <span class="text-blue-100 text-sm font-bold uppercase tracking-widest">KA152 - Öğrenci Değişim Programı</span>
+            </div>
+            
+            <h1 class="text-6xl md:text-9xl font-black text-white tracking-tight mb-8 leading-[1.05] drop-shadow-2xl">
+                Gökyüzünde <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-blue-200 to-white">Engel Yoktur</span>
+            </h1>
+            
+            <p class="text-xl md:text-2xl text-slate-300 max-w-3xl mx-auto mb-14 font-light leading-relaxed">
+                Genç yolcular için kapsayıcı, erişilebilir ve stressiz bir havacılık deneyimi tasarlıyoruz. Sınırları birlikte kaldırıyoruz.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+                <a href="proje.html" class="group relative px-10 py-5 bg-blue-600 rounded-2xl font-bold text-white shadow-lg shadow-blue-600/30 hover:bg-blue-500 transition-all overflow-hidden">
+                    <div class="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+                    <span class="relative flex items-center gap-3">
+                        PROJEYİ İNCELE
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3" />
+                        </svg>
+                    </span>
+                </a>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 animate-bounce">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-slate-500">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+        </div>
+    </header>
+
+    <section class="py-32 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-20 items-center mb-32">
+                <div class="fade-up delay-100">
+                    <h2 class="text-4xl md:text-6xl font-bold text-white mb-8 leading-tight">
+                        Amacımız <br>
+                        <span class="text-blue-500">Sınırları Aşmak</span>
+                    </h2>
+                    <p class="text-slate-400 text-lg leading-relaxed mb-10">
+                        Yurt dışından gelen öğrencilerle birlikte havacılığa karşı bilinç uyandırıyor, çevresel sürdürülebilirliği savunuyor ve engelleri kaldırıyoruz.
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="glass-card rounded-2xl p-6 flex items-center gap-6">
+                            <div class="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.39a4.493 4.493 0 00-1.757 4.306 4.493 4.493 0 004.306-1.758M16.5 9a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z" /></svg>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold text-lg">Havacılık Bilinci</h4>
+                                <p class="text-slate-400 text-sm">Havacılığı sevdirmek ve farkındalık yaratmak.</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-2xl p-6 flex items-center gap-6">
+                            <div class="w-12 h-12 rounded-full bg-green-500/20 flex items-center justify-center text-green-400">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" /></svg>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold text-lg">Sürdürülebilirlik</h4>
+                                <p class="text-slate-400 text-sm">Çevresel sorunların önüne geçmek.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative fade-up delay-200">
+                    <div class="absolute -inset-4 bg-gradient-to-r from-blue-600 to-cyan-600 rounded-3xl blur-2xl opacity-20"></div>
+                    <div class="glass-card p-2 rounded-3xl relative overflow-hidden h-[500px]">
+                        <img src="https://images.unsplash.com/photo-1542296332-2e44a99cfef9?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover rounded-2xl opacity-80 hover:scale-105 transition-transform duration-700" alt="Team">
+                        <div class="absolute bottom-0 left-0 w-full p-8 bg-gradient-to-t from-slate-900 to-transparent">
+                            <p class="text-white font-bold text-xl">Uluslararası Takım</p>
+                            <p class="text-blue-400 text-sm uppercase tracking-widest">Erasmus+ KA152</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mb-20 fade-up">
+                <span class="text-blue-500 font-bold tracking-widest uppercase text-xs">KAPSAYICILIK VİZYONU</span>
+                <h3 class="text-3xl md:text-5xl font-bold text-white mt-4">Kimi Hedefliyoruz?</h3>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-card p-10 rounded-3xl text-center group cursor-pointer fade-up delay-100">
+                    <div class="w-16 h-16 mx-auto bg-blue-500/10 rounded-2xl flex items-center justify-center text-blue-400 mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 12h-15m0 0l6.75 6.75M4.5 12l6.75-6.75" transform="rotate(180 12 12)"/><circle cx="12" cy="12" r="10" /></svg>
+                    </div>
+                    <h4 class="text-2xl font-bold text-white mb-4">Engelli Bireyler</h4>
+                    <p class="text-slate-400">Seyahat özgürlüğünün önündeki fiziksel engelleri kaldırıyoruz.</p>
+                </div>
+
+                <div class="glass-card p-10 rounded-3xl text-center group cursor-pointer fade-up delay-200">
+                    <div class="w-16 h-16 mx-auto bg-indigo-500/10 rounded-2xl flex items-center justify-center text-indigo-400 mb-6 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" /></svg>
+                    </div>
+                    <h4 class="text-2xl font-bold text-white mb-4">Kırsal Gençlik</h4>
+                    <p class="text-slate-400">Daha önce gökyüzüyle tanışmamış gençlere fırsat sunuyoruz.</p>
+                </div>
+
+                <div class="glass-card p-10 rounded-3xl text-center group cursor-pointer fade-up delay-300">
+                    <div class="w-16 h-16 mx-auto bg-cyan-500/10 rounded-2xl flex items-center justify-center text-cyan-400 mb-6 group-hover:bg-cyan-600 group-hover:text-white transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" /></svg>
+                    </div>
+                    <h4 class="text-2xl font-bold text-white mb-4">Uçuş Stresi</h4>
+                    <p class="text-slate-400">Aerofobi yaşayanlar için bilinçli ve sakin bir deneyim.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="border-t border-white/5 bg-slate-900 py-10 text-center">
+        <p class="text-slate-500 text-xs font-bold uppercase tracking-widest">© 2026 KA152 Project | Erasmus+</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('translate-x-full');
+        }
+    </script>
+    <button id="scrollToTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" 
+        class="fixed bottom-8 right-8 z-50 p-4 bg-blue-600 text-white rounded-full shadow-2xl shadow-blue-500/50 hover:bg-blue-500 transition-all duration-300 transform hover:scale-110 hidden opacity-0 translate-y-10">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" class="w-6 h-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+        </svg>
+    </button>
+
+    <script>
+        const scrollBtn = document.getElementById('scrollToTopBtn');
+        window.onscroll = function() {
+            if (document.documentElement.scrollTop > 300) {
+                scrollBtn.classList.remove('hidden', 'opacity-0', 'translate-y-10');
+            } else {
+                scrollBtn.classList.add('opacity-0', 'translate-y-10');
+                setTimeout(() => scrollBtn.classList.add('hidden'), 300);
+            }
+        };
+    </script>
+</body>
+</html>
